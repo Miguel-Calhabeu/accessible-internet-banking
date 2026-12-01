@@ -1,6 +1,11 @@
-# Internet Banking • Acessibilidade TEA
+# Banco CLARO • Acessibilidade TEA
 
-Protótipo estático em HTML, CSS e JavaScript para simular o pagamento total ou mínimo de uma fatura e comparar três casos de acessibilidade.
+Protótipo estático em HTML, CSS e JavaScript para simular o pagamento total ou
+parcial de uma fatura de cartão de crédito, com duas versões: acessível e não
+acessível (para comparação).
+
+A página inicial é `preview/index.html`. Ela apresenta a tarefa e oferece o
+link **Abrir banco**.
 
 ## Executar
 
@@ -10,16 +15,14 @@ Na pasta do projeto:
 python3 -m http.server 8000
 ```
 
-Abra `http://localhost:8000` no navegador.
+Abra `http://localhost:8000` no navegador (redireciona para `/preview/`).
 
 ## Projeto final de acessibilidade
 
-Na tela inicial, escolha **Pagar fatura** e siga as etapas de escolha do valor,
-revisão e comprovante. Os cartões em **Comparar os casos** abrem as telas com a
-alternância entre Problema e Solução. Os controles de fonte e contraste estão no cabeçalho.
-O VLibras e a fotografia precisam de conexão à internet.
+A versão principal fica em `preview/`. A versão anterior (sem tela de entrada)
+permanece disponível em `preview/banco.html`.
 
-- [Documento complementar em PDF](docs/entrega.pdf)
-- [Versão editável do documento](docs/entrega.html)
+- [Documento complementar em PDF](preview/docs/entrega.pdf)
+- [Versão editável do documento](preview/docs/entrega.html)
 
 O repositório contém um workflow para publicar a branch `main` no GitHub Pages.

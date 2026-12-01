@@ -12,41 +12,48 @@
     <script src="./banco.js" defer></script>
   </head>
   <body>
-    <div class="phone">
-      <header class="site-header">
-        <div class="brand-row">
-          <a class="logo" href="./index.html"><span class="brand-mark" aria-hidden="true">C</span>Banco CLARO</a>
-          <button type="button" class="tool" id="settings-toggle" aria-expanded="false" aria-controls="settings-panel">Configurações</button>
+    <a class="skip-link" href="#app">Ir para o conteúdo</a>
+    <header class="site-header" role="banner">
+      <div class="app-bar">
+        <a class="logo" href="./index.html" aria-label="Banco CLARO, página inicial">
+          <span class="brand-mark" aria-hidden="true"><svg class="brand-puzzle" viewBox="0 0 48 48" width="36" height="36" aria-hidden="true" focusable="false"><g stroke="#fff" stroke-width="1.1" stroke-linejoin="round"><path d="M30 6L42 6L42 15L30 15L30 12.2A2.3 2.3 0 1 1 30 8.8L30 6Z" fill="#d62839"/><path d="M18 6L30 6L30 8.8A2.3 2.3 0 1 0 30 12.2L30 15L18 15L18 12.2A2.3 2.3 0 1 0 18 8.8L18 6Z" fill="#f2b705"/><path d="M6 6L18 6L18 8.8A2.3 2.3 0 1 1 18 12.2L18 15L13.7 15A2.3 2.3 0 1 0 10.3 15L6 15L6 6Z" fill="#1b6fc2"/><path d="M6 15L10.3 15A2.3 2.3 0 1 1 13.7 15L18 15L18 24L13.7 24A2.3 2.3 0 1 1 10.3 24L6 24L6 15Z" fill="#3fb4e5"/><path d="M6 24L10.3 24A2.3 2.3 0 1 0 13.7 24L18 24L18 33L13.7 33A2.3 2.3 0 1 0 10.3 33L6 33L6 24Z" fill="#d62839"/><path d="M6 33L10.3 33A2.3 2.3 0 1 1 13.7 33L18 33L18 35.8A2.3 2.3 0 1 0 18 39.2L18 42L6 42L6 33Z" fill="#f2b705"/><path d="M18 33L30 33L30 35.8A2.3 2.3 0 1 1 30 39.2L30 42L18 42L18 39.2A2.3 2.3 0 1 1 18 35.8L18 33Z" fill="#1b6fc2"/><path d="M30 33L42 33L42 42L30 42L30 39.2A2.3 2.3 0 1 0 30 35.8L30 33Z" fill="#3fb4e5"/></g></svg></span>
+          <span class="logo-text" aria-hidden="true"><strong>Banco CLARO</strong><span>Internet banking</span></span>
+        </a>
+        <button type="button" class="tool app-bar-button" id="settings-toggle" aria-expanded="false" aria-controls="settings-panel"><span class="tool-icon" aria-hidden="true">⚙&#xFE0E;</span>Configurações</button>
+      </div>
+      <div class="a11y-bar" role="group" aria-labelledby="a11y-title">
+        <div class="a11y-head">
+          <span class="a11y-title" id="a11y-title">Acessibilidade</span>
+          <p class="font-status" id="font-status" role="status">Tamanho da fonte: 100%</p>
         </div>
-        <div class="a11y-bar" role="group" aria-label="Recursos de acessibilidade">
-          <button type="button" class="tool" id="font-smaller"><span aria-hidden="true">A− </span>Diminuir fonte</button>
-          <button type="button" class="tool" id="font-larger"><span aria-hidden="true">A+ </span>Aumentar fonte</button>
-          <button type="button" class="tool" id="contrast" aria-pressed="false">Alto contraste</button>
-          <button type="button" class="tool" id="libras">Traduzir para Libras</button>
+        <div class="a11y-tools">
+          <button type="button" class="tool" id="font-smaller"><span class="tool-icon" aria-hidden="true">A−</span>Diminuir<span class="sr-only"> fonte</span></button>
+          <button type="button" class="tool" id="font-larger"><span class="tool-icon" aria-hidden="true">A+</span>Aumentar<span class="sr-only"> fonte</span></button>
+          <button type="button" class="tool" id="contrast" aria-pressed="false"><span class="tool-icon" aria-hidden="true">◐</span><span class="sr-only">Alto </span>Contraste</button>
+          <button type="button" class="tool" id="libras"><svg class="tool-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V12M11 11V4.5a1.5 1.5 0 0 1 3 0V12M14 11.5V6.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-1a6 6 0 0 1-5-2.7L3.3 15a1.5 1.5 0 0 1 2.4-1.8L8 15.5"/></svg>Libras</button>
         </div>
-        <p class="font-status" id="font-status" role="status">Tamanho da fonte: 100%</p>
-        <section class="settings" id="settings-panel" aria-labelledby="settings-title" hidden>
-          <h2 id="settings-title">Configurações da demonstração</h2>
-          <div class="setting-row">
-            <span id="mode-label">Recursos de acessibilidade</span>
-            <span class="switch-wrap">
-              <button type="button" class="switch" id="mode-switch" role="switch" aria-checked="true" aria-labelledby="mode-label" aria-describedby="mode-hint"></button>
-              <span id="mode-state" aria-hidden="true">Ligados</span>
-            </span>
-          </div>
-          <p class="settings-hint" id="mode-hint">Desligue para ver a versão sem acessibilidade, usada na comparação com participantes. A simulação recomeça ao trocar.</p>
-          <button type="button" class="tool" id="reset-sim">Reiniciar simulação</button>
-          <p class="settings-hint" id="reset-status" role="status"></p>
-        </section>
-      </header>
+      </div>
+      <section class="settings" id="settings-panel" aria-labelledby="settings-title" hidden>
+        <h2 id="settings-title">Configurações da demonstração</h2>
+        <div class="setting-row">
+          <span id="mode-label">Recursos de acessibilidade</span>
+          <span class="switch-wrap">
+            <button type="button" class="switch" id="mode-switch" role="switch" aria-checked="true" aria-labelledby="mode-label" aria-describedby="mode-hint"></button>
+            <span id="mode-state" aria-hidden="true">Ligados</span>
+          </span>
+        </div>
+        <p class="settings-hint" id="mode-hint">Desligue para ver a versão sem acessibilidade, usada na comparação com participantes. A simulação recomeça ao trocar.</p>
+        <button type="button" class="tool" id="reset-sim">Reiniciar simulação</button>
+        <p class="settings-hint" id="reset-status" role="status"></p>
+      </section>
+    </header>
 
-      <main id="app"></main>
+    <main id="app" tabindex="-1"></main>
 
-      <footer class="site-footer">
-        <p>Protótipo acadêmico · Saldos, biometria e pagamentos simulados.</p>
-        <p>Foto: <a href="https://www.pexels.com/photo/close-up-shot-of-a-person-using-a-laptop-8837800/">Yan Krukau, Pexels</a></p>
-      </footer>
-    </div>
+    <footer class="site-footer" role="contentinfo">
+      <p>Protótipo acadêmico · Saldos e pagamentos simulados.</p>
+      <p>Fotos do Pexels: <a href="https://www.pexels.com/photo/a-portrait-of-a-mature-woman-smiling-while-looking-at-a-smartphone-7984828/">Antoni Shkraba</a>, <a href="https://www.pexels.com/photo/couple-looking-at-a-phone-7155730/">Gustavo Fring</a> e <a href="https://www.pexels.com/photo/smiling-woman-using-mobile-phone-at-home-6697318/">Tim Samuel</a>.</p>
+    </footer>
 
     <div vw class="enabled">
       <div vw-access-button class="active"></div>

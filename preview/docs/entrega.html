@@ -18,11 +18,10 @@
 <p>Banco CLARO · Internet banking acessível · Pagamento da fatura do cartão</p>
 
 <h2>Estrutura da solução</h2>
-<p>A solução simula um internet banking completo, e não mais três casos separados. A pessoa entra pela tela de boas-vindas, desbloqueia com uma digital simulada e usa o banco para cumprir uma tarefa real: pagar a fatura do cartão. As telas “Problema” das entregas anteriores viraram uma versão sem acessibilidade do mesmo banco, acionada em <strong>Configurações</strong>. Assim o grupo grava o mesmo participante fazendo a mesma tarefa nas duas versões e compara.</p>
+<p>O protótipo reúne os casos anteriores em um fluxo de pagamento da fatura do cartão. A tela de boas-vindas apresenta a tarefa e oferece o link <strong>Abrir banco</strong>. As telas “Problema” das entregas anteriores viraram uma versão sem acessibilidade do mesmo banco, acionada em <strong>Configurações</strong>. Assim o grupo grava o mesmo participante fazendo a mesma tarefa nas duas versões e compara.</p>
 
 <h2>Caminho feliz</h2>
 <ol>
-  <li>Em <strong>Entre com sua digital</strong>, toque e segure o sensor até o círculo se completar, ou escolha <strong>Entrar sem a digital</strong>. Pelo teclado, Enter ou Espaço também desbloqueiam.</li>
   <li>Leia a tarefa em <strong>Boas-vindas ao Banco CLARO</strong> e selecione <strong>Abrir banco</strong>.</li>
   <li>Na tela inicial, confira o saldo e, no cartão da fatura de dezembro (R$ 1.500,00), selecione <strong>Pagar fatura</strong>.</li>
   <li>Em <strong>Quanto você quer pagar?</strong> (etapa 1 de 3), escolha <strong>Pagamento total · R$ 1.500,00</strong> e selecione <strong>Continuar</strong>.</li>
@@ -30,7 +29,7 @@
   <li>Selecione <strong>Confirmar pagamento de R$ 1.500,00</strong> e confira o comprovante <strong>Fatura paga</strong> (etapa 3 de 3).</li>
   <li>Em <strong>Voltar ao início</strong>, a fatura aparece como paga e o pagamento entra nas últimas movimentações.</li>
 </ol>
-<p>Caminhos alternativos: <strong>Pagamento mínimo</strong> e <strong>Outro valor</strong> (campo com máscara de moeda) passam pela mesma revisão, com aviso do saldo que vai para a próxima fatura com juros.</p>
+<p>Na escolha do valor, <strong>Pagamento parcial · R$ 300,00</strong> traz a indicação <strong>Fica saldo em aberto</strong>. O texto informa que R$ 1.200,00 vão para a próxima fatura com juros e encargos. A opção <strong>Outro valor</strong> tem campo com máscara de moeda. A revisão informa o saldo em aberto quando o valor é menor que o total da fatura.</p>
 
 <h2>Versão sem acessibilidade (comparação)</h2>
 <p>Em <strong>Configurações → Recursos de acessibilidade</strong>, a chave desliga a versão acessível; o link <code>banco.html?modo=nao-acessivel</code> já abre nesse modo. A simulação recomeça ao trocar, e <strong>Reiniciar simulação</strong> devolve a fatura ao estado em aberto entre participantes. Essa versão reúne as barreiras dos casos anteriores: ofertas que trocam sozinhas sem pausa, opções ambíguas (“Integral”, “Financiamento”) com o mínimo já marcado, confirmação sem revisão nem valor no botão, texto pequeno e de baixo contraste, opções clicáveis só com mouse e foco que não acompanha a troca de tela. Os botões de fonte, contraste e Libras ficam ocultos. Essa versão existe só para a comparação e não faz parte da entrega acessível.</p>
@@ -40,12 +39,12 @@
 <p class="pending"><strong>Declaração:</strong> a avaliação com o público-alvo está prevista até 08/12/2026. Depois dela, o grupo deve registrar aqui, para cada etapa, se as pessoas participantes concluíram sem ajuda, com ajuda ou com barreiras, nas duas versões, confrontando com as personas e os desafios das entregas anteriores.</p>
 
 <h2>Identidade visual e conteúdo</h2>
-<p>A implementação manteve a marca CLARO, a paleta lilás e os cartões do Figma. Todas as cores vêm de <code>palette.css</code>. Os cartões ganharam borda de 2px e barra lateral colorida para que os limites não dependam só da cor. Diferenças em relação ao Figma: a tela de entrada com digital simulada é nova; a navegação entre casos foi substituída pelo banco imersivo; a chave de comparação ocupa o lugar da alternância Problema/Solução. A IA propôs essas mudanças de estrutura, e o grupo as revisou.</p>
-<p>A foto de Yan Krukau, do Pexels, aparece uma única vez, na escolha do valor, com crédito no rodapé. <a href="https://www.pexels.com/photo/close-up-shot-of-a-person-using-a-laptop-8837800/">Foto no Pexels</a>. Saldos, nomes de estabelecimentos e comprovantes são dados de simulação.</p>
+<p>A implementação manteve a marca CLARO, a paleta lilás e os cartões do Figma. Os cartões ganharam borda de 2px e barra lateral colorida. A tela de boas-vindas apresenta a tarefa, o banco reúne os casos em um único fluxo e a chave de comparação alterna entre as duas versões. A IA propôs essas mudanças de estrutura, e o grupo as revisou.</p>
+<p>Saldos, nomes de estabelecimentos e comprovantes são dados de simulação.</p>
 
 <h2>Critérios WCAG 2.2 aplicados</h2>
 <ul>
-  <li>1.1.1 e 3.1.1. Texto alternativo na fotografia, ícones decorativos ocultos de leitores de tela e <code>lang="pt-BR"</code> em todas as páginas.</li>
+  <li>1.1.1 e 3.1.1. A foto do notebook na página de boas-vindas tem texto alternativo e uma legenda com o crédito. Os ícones decorativos ficam ocultos para leitores de tela. As páginas declaram <code>lang="pt-BR"</code>.</li>
   <li>1.3.1 e 2.4.6. Títulos, listas, <code>fieldset</code>/<code>legend</code> e lista de definições para o resumo do pagamento.</li>
   <li>1.4.1 e 1.4.11. Estados e avisos têm texto e borda além da cor; bordas e indicadores com contraste mínimo de 3:1.</li>
   <li>1.4.3 e 1.4.6. Contraste de texto da paleta e modo de alto contraste em preto, branco e amarelo.</li>
@@ -74,6 +73,7 @@
 <h2>Tecnologias e uso de IA</h2>
 <p>HTML, CSS e JavaScript sem frameworks, Figma, VLibras e GitHub Actions para publicação no GitHub Pages.</p>
 <ul>
+  <li><strong>Cursor.</strong> Assinatura interna do cliente. Economia média estimada de 5 horas por semana. Uso no dia a dia como assistente de programação para implementação, diagnóstico de extração, revisão de PR e documentação.</li>
   <li><strong>OpenAI Codex</strong>: recebeu “preciso colocar isso no projeto”, com o checklist da disciplina anexado, e orientou as primeiras melhorias de interface.</li>
   <li><strong>Claude Code (Anthropic)</strong>: recebeu o pedido de juntar as branches do grupo (intro, paleta e happy path), corrigir as pendências do checklist e refatorar a aplicação para “uma experiência imersiva no internet banking”, com as acessibilidades exigidas no caminho feliz e uma configuração para alternar para um modo não acessível, a fim de comparar a gravação do usuário nos dois cenários. A IA também revisou este documento.</li>
 </ul>

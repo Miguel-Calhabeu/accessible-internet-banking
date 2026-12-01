@@ -38,7 +38,7 @@
   let state = freshState();
   const accessible = () => window.ClaroA11y?.accessible ?? true;
 
-  const choiceLabel = choice => ({ total: 'Pagamento total', minimum: 'Pagamento mínimo', other: 'Outro valor' })[choice];
+  const choiceLabel = choice => ({ total: 'Pagamento total', minimum: 'Pagamento parcial', other: 'Outro valor' })[choice];
 
   /* ── Peças da versão acessível ───────────────────────── */
 
@@ -84,9 +84,9 @@
     }
     return `<section class="card brand" aria-labelledby="invoice-title">
       <h2 class="card-title" id="invoice-title">Fatura de dezembro do ${CARD}</h2>
-      <p class="big-value">${brl(INVOICE)}</p>
-      <p>Vence em ${DUE}.</p>
-      <button type="button" class="btn primary" data-action="start">Pagar fatura</button>
+      <p class="big-value" id="invoice-amount">${brl(INVOICE)}</p>
+      <p id="invoice-due">Vence em ${DUE}.</p>
+      <button type="button" class="btn primary" data-action="start" aria-describedby="invoice-title invoice-amount invoice-due">Pagar fatura</button>
     </section>`;
   }
 
@@ -99,7 +99,7 @@
       </li>`;
     }).join('');
 
-    return `<div class="screen">
+    return `<div class="screen" role="region" aria-label="Tela inicial do banco">
       <p class="eyebrow">${ACCOUNT} · Agência 0001</p>
       <h1 class="title" tabindex="-1">Olá! Boas-vindas ao seu banco</h1>
       <section class="card" aria-labelledby="balance-title">
@@ -116,17 +116,16 @@
 
   function option(value, title, body, tag = '') {
     return `<label class="option">
-      <input type="radio" name="amount" value="${value}"${state.choice === value ? ' checked' : ''} aria-describedby="option-${value}-body" />
-      <span class="option-title">${tag}${title}</span>
+      <input type="radio" name="amount" value="${value}"${state.choice === value ? ' checked' : ''} aria-labelledby="option-${value}-title" aria-describedby="option-${value}-body" />
+      <span class="option-title">${tag}<span id="option-${value}-title">${title}</span></span>
       <span class="option-body" id="option-${value}-body">${body}</span>
     </label>`;
   }
 
   function choose() {
-    return `<form class="screen" id="choose-form" novalidate>
+    return `<form class="screen" id="choose-form" novalidate aria-labelledby="choose-title">
       ${steps(1)}
-      <h1 class="title" tabindex="-1">Quanto você quer pagar?</h1>
-      <img class="photo" src="https://images.pexels.com/photos/8837800/pexels-photo-8837800.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=960" alt="Pessoa usando um notebook ao lado de um caderno sobre a mesa" width="960" height="640" />
+      <h1 class="title" id="choose-title" tabindex="-1">Quanto você quer pagar?</h1>
       <section class="card" aria-labelledby="summary-title">
         <h2 class="card-title" id="summary-title">Fatura de dezembro</h2>
         <p class="big-value">${brl(INVOICE)}</p>
@@ -135,7 +134,7 @@
       <fieldset class="options" aria-describedby="choice-error">
         <legend>Escolha uma forma de pagamento</legend>
         ${option('total', `Pagamento total · ${brl(INVOICE)}`, 'Quita a fatura. Não sobra saldo nem cobrança de juros.', '<span class="tag brand">Quita a fatura</span>')}
-        ${option('minimum', `Pagamento mínimo · ${brl(MINIMUM)}`, `Restam ${brl(INVOICE - MINIMUM)} para a próxima fatura, com juros e encargos.`)}
+        ${option('minimum', `${choiceLabel('minimum')} · ${brl(MINIMUM)}`, `Ficam ${brl(INVOICE - MINIMUM)} em aberto para a próxima fatura, com juros e encargos.`, '<span class="tag warning">Fica saldo em aberto</span>')}
         <div class="option-group">
           ${option('other', 'Outro valor', `Qualquer valor entre ${brl(MINIMUM)} e ${brl(INVOICE)}. O que faltar vai para a próxima fatura, com juros.`)}
           <div class="field">
@@ -160,14 +159,14 @@
   function review() {
     const rest = round(INVOICE - state.amount);
     const notice = rest > 0
-      ? `<div class="card warning">
+      ? `<div class="card warning" id="payment-consequence">
           <span class="tag warning">Atenção</span>
           <p class="card-title">A fatura não será quitada</p>
           <p>${brl(rest)} vão para a próxima fatura, com juros e encargos. Se puder, escolha o pagamento total.</p>
         </div>`
-      : '<p>Este pagamento quita a fatura. Não fica nada em aberto.</p>';
+      : '<p id="payment-consequence">Este pagamento quita a fatura. Não fica nada em aberto.</p>';
 
-    return `<div class="screen">
+    return `<div class="screen" role="region" aria-label="Revisão do pagamento">
       ${steps(2)}
       <h1 class="title" tabindex="-1">Confira antes de pagar</h1>
       <section class="card brand" aria-labelledby="review-title">
@@ -183,7 +182,7 @@
       </section>
       ${notice}
       <div class="actions">
-        <button type="button" class="btn primary" data-action="confirm">Confirmar pagamento de ${brl(state.amount)}</button>
+        <button type="button" class="btn primary" data-action="confirm" aria-describedby="payment-consequence">Confirmar pagamento de ${brl(state.amount)}</button>
         <button type="button" class="btn secondary" data-action="change">Alterar valor</button>
       </div>
     </div>`;
@@ -192,13 +191,13 @@
   function receipt() {
     const { amount, rest, when, id, label } = state.receipt;
     const notice = rest > 0
-      ? `<div class="card warning">
+      ? `<div class="card warning" role="alert">
           <span class="tag warning">Saldo em aberto</span>
           <p>Ainda ficam ${brl(rest)}, que vão para a próxima fatura com juros e encargos.</p>
         </div>`
       : '';
 
-    return `<div class="screen">
+    return `<div class="screen" role="region" aria-label="${rest > 0 ? 'Pagamento feito' : 'Fatura paga'}">
       ${steps(3)}
       <h1 class="title" tabindex="-1">${rest > 0 ? 'Pagamento feito' : 'Fatura paga'}</h1>
       <section class="card success" aria-labelledby="receipt-title">
@@ -220,16 +219,40 @@
 
   /* ── Versão não acessível (comparação) ───────────────── */
 
+  // Carrossel de ofertas: troca sozinho, sem pausa nem controles.
+  // Fotos do Pexels, creditadas no rodapé.
   const BANNERS = [
-    ['EMPRÉSTIMO LIBERADO!', 'Uma oferta exclusiva para você. Solicite agora.'],
-    ['SEU NOVO CARTÃO!', 'Mais benefícios e mais limite. Peça já.'],
-    ['INVISTA HOJE', 'Novas oportunidades a cada instante.'],
+    {
+      title: 'EMPRÉSTIMO LIBERADO!',
+      body: 'Até R$ 20.000,00 na hora, direto na sua conta.',
+      img: './img/banner-emprestimo.jpg',
+      alt: 'Mulher de cabelos grisalhos sorrindo enquanto olha o celular',
+      position: 'center 28%',
+    },
+    {
+      title: 'SEU NOVO CARTÃO!',
+      body: 'Mais limite e cashback em todas as compras.',
+      img: './img/banner-cartao.jpg',
+      alt: 'Casal sorrindo enquanto olha a tela de um celular',
+      position: 'center 35%',
+    },
+    {
+      title: 'INVISTA HOJE',
+      body: 'Seu dinheiro rendendo a partir de R$ 1,00.',
+      img: './img/banner-investimento.jpg',
+      alt: 'Jovem rindo enquanto usa o celular',
+      position: 'center 30%',
+    },
   ];
   let bannerIndex = 0;
 
   const rawBanner = () => {
-    const [title, body] = BANNERS[bannerIndex];
-    return `<div class="raw-banner"><strong>${title}</strong><span>${body}</span></div>`;
+    const slides = BANNERS.map((banner, index) => `<div class="raw-slide${index === bannerIndex ? ' active' : ''}">
+        <img src="${banner.img}" alt="${banner.alt}" style="object-position: ${banner.position}" />
+        <div class="raw-slide-text"><strong>${banner.title}</strong><span>${banner.body}</span></div>
+      </div>`).join('');
+    const dots = BANNERS.map((_, index) => `<span class="${index === bannerIndex ? 'active' : ''}"></span>`).join('');
+    return `<div class="raw-banner">${slides}<div class="raw-dots" aria-hidden="true">${dots}</div></div>`;
   };
 
   function rawHome() {
@@ -241,7 +264,7 @@
         </div>`
       : '<div class="raw-promo"><strong>Tudo certo com seu cartão!</strong><span class="raw-fine">Aproveite seu novo limite.</span></div>';
 
-    return `<div class="raw">
+    return `<div class="raw" role="region" aria-label="Tela inicial">
       ${rawBanner()}
       <div class="raw-line"><span class="raw-fine">Saldo</span><strong>${brl(state.balance)}</strong></div>
       <div class="raw-tiles"><div>Pix</div><div>Recarga</div><div>Seguros</div><div>Shopping</div></div>
@@ -259,7 +282,7 @@
         <strong>${title}</strong>${body ? `<span>${body}</span>` : ''}
       </div>`).join('');
 
-    return `<div class="raw">
+    return `<div class="raw" role="region" aria-label="Escolha do valor">
       <h1>Sua fatura</h1>
       <p class="raw-amount">R$ 1.500,00</p>
       <p class="raw-fine">Vencimento: ${DUE}</p>
@@ -273,7 +296,7 @@
 
   function rawConfirm() {
     const chosen = { total: 'integral', minimum: 'mínimo', financing: 'financiamento' }[state.rawChoice];
-    return `<div class="raw">
+    return `<div class="raw" role="region" aria-label="Confirmação">
       <h1>Tudo pronto!</h1>
       <div class="raw-promo lavender"><strong>Só falta um toque</strong><span>Vamos resolver sua fatura e liberar novas possibilidades!</span></div>
       <p>Opção escolhida: ${chosen}</p>
@@ -284,7 +307,7 @@
   }
 
   function rawReceipt() {
-    return `<div class="raw">
+    return `<div class="raw" role="region" aria-label="Comprovante">
       <h1>Sucesso!</h1>
       <p class="raw-fine">Operação nº ${state.receipt.id} concluída.</p>
       <div class="raw-promo blue"><strong>Que tal um empréstimo?</strong><span>Crédito pré-aprovado de R$ 5.000,00.</span></div>
@@ -372,6 +395,10 @@
     if (event.target.name !== 'amount') return;
     state.choice = event.target.value;
     app.querySelector('#choice-error').textContent = '';
+    if (state.choice !== 'other') {
+      app.querySelector('#custom-amount').removeAttribute('aria-invalid');
+      app.querySelector('#custom-error').textContent = '';
+    }
   });
 
   function showError(element, message) {
@@ -418,10 +445,16 @@
 
   // Ofertas que trocam sozinhas, sem pausa: barreira da versão não acessível.
   setInterval(() => {
-    const banner = app.querySelector('.raw-banner');
-    if (!banner) return;
+    const banners = app.querySelectorAll('.raw-banner');
+    if (!banners.length) return;
     bannerIndex = (bannerIndex + 1) % BANNERS.length;
-    banner.outerHTML = rawBanner();
+    // Só troca as classes, para as fotos não recarregarem a cada volta.
+    banners.forEach(banner => {
+      banner.querySelectorAll('.raw-slide, .raw-dots span').forEach(element => {
+        const position = [...element.parentElement.children].filter(child => child.tagName === element.tagName).indexOf(element);
+        element.classList.toggle('active', position === bannerIndex);
+      });
+    });
   }, 4000);
 
   const restart = () => {
