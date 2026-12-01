@@ -10,7 +10,8 @@ Na pasta do projeto:
 python3 -m http.server 8000
 ```
 
-Abra `http://localhost:8000` no navegador.
+Abra `http://localhost:8000/intro.html` no navegador para começar pela digital
+simulada. O botão **Abrir banco** leva à tela inicial.
 
 ## Projeto final de acessibilidade
 
