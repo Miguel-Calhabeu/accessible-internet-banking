@@ -1,30 +1,82 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-mode="acessivel">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>CLARO / Internet Banking</title>
-    <link rel="stylesheet" href="./styles.css?v=1c3666c15259" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Entrar | Banco CLARO</title>
+    <link rel="icon" href="data:," />
     <link rel="stylesheet" href="./palette.css" />
-    <script src="./script.js?v=0572c3da314f" defer></script>
+    <link rel="stylesheet" href="./base.css" />
+    <link rel="stylesheet" href="./intro.css" />
+    <script src="./a11y.js" defer></script>
+    <script src="./intro.js" defer></script>
   </head>
   <body>
-    <div class="phone">
-      <header class="accessibility">
-        <div class="accessibility-controls" role="group" aria-label="Recursos de acessibilidade">
-          <button type="button" id="font-smaller">Diminuir fonte</button>
-          <button type="button" id="font-larger">Aumentar fonte</button>
-          <button type="button" id="contrast" aria-pressed="false">Alto contraste</button>
-          <a href="https://www.vlibras.gov.br/app2/">Ajuda com VLibras</a>
+    <div class="intro">
+      <header class="site-header">
+        <div class="brand-row">
+          <a class="logo" href="./index.html"><span class="brand-mark" aria-hidden="true">C</span>Banco CLARO</a>
+          <button type="button" class="tool" id="settings-toggle" aria-expanded="false" aria-controls="settings-panel">Configurações</button>
         </div>
-        <p id="font-status" role="status">Tamanho da fonte: 100%</p>
+        <div class="a11y-bar" role="group" aria-label="Recursos de acessibilidade">
+          <button type="button" class="tool" id="font-smaller"><span aria-hidden="true">A− </span>Diminuir fonte</button>
+          <button type="button" class="tool" id="font-larger"><span aria-hidden="true">A+ </span>Aumentar fonte</button>
+          <button type="button" class="tool" id="contrast" aria-pressed="false">Alto contraste</button>
+          <button type="button" class="tool" id="libras">Traduzir para Libras</button>
+        </div>
+        <p class="font-status" id="font-status" role="status">Tamanho da fonte: 100%</p>
+        <section class="settings" id="settings-panel" aria-labelledby="settings-title" hidden>
+          <h2 id="settings-title">Configurações da demonstração</h2>
+          <div class="setting-row">
+            <span id="mode-label">Recursos de acessibilidade</span>
+            <span class="switch-wrap">
+              <button type="button" class="switch" id="mode-switch" role="switch" aria-checked="true" aria-labelledby="mode-label" aria-describedby="mode-hint"></button>
+              <span id="mode-state" aria-hidden="true">Ligados</span>
+            </span>
+          </div>
+          <p class="settings-hint" id="mode-hint">Desligue para ver a versão sem acessibilidade, usada na comparação com participantes.</p>
+        </section>
       </header>
-      <main id="app"></main>
+
+      <main class="intro-main">
+        <section id="unlock" class="intro-step" aria-labelledby="unlock-title" hidden>
+          <div class="unlock-copy">
+            <h1 id="unlock-title">Entre com sua digital</h1>
+            <p id="unlock-hint">Toque e segure o sensor abaixo até o círculo se completar.</p>
+          </div>
+          <div class="unlock-controls">
+            <button type="button" id="fingerprint" aria-label="Simular leitura da digital" aria-describedby="unlock-hint">
+              <svg class="fingerprint-ring" viewBox="0 0 100 100" aria-hidden="true">
+                <circle cx="50" cy="50" r="46" />
+                <circle class="fingerprint-progress" cx="50" cy="50" r="46" pathLength="100" />
+              </svg>
+              <svg class="fingerprint-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                <path d="M7 22a17 17 0 0 1 34 0v6M11 35c1-3 2-7 2-13a11 11 0 0 1 22 0c0 7-1 13-4 19M16 39c2-4 3-10 3-17a5 5 0 0 1 10 0c0 8-1 14-4 20M24 22c0 6-1 11-2 15M39 36l-1 3" />
+              </svg>
+            </button>
+            <button type="button" id="skip-hold">Entrar sem a digital</button>
+          </div>
+        </section>
+
+        <section id="about" class="intro-step" aria-labelledby="about-title">
+          <h1 id="about-title" tabindex="-1">Boas-vindas ao Banco CLARO</h1>
+          <p>Neste protótipo você vai usar um internet banking. Os saldos, a digital e os pagamentos são simulados: nada é cobrado de verdade.</p>
+          <p class="task"><strong>Sua tarefa:</strong> pagar a fatura de dezembro do seu cartão de crédito, de R$ 1.500,00.</p>
+          <p class="a11y-hint">No topo da tela você pode aumentar ou diminuir a fonte, ligar o alto contraste e pedir a tradução para Libras.</p>
+          <a class="open-bank" href="./banco.html">Abrir banco <span aria-hidden="true">→</span></a>
+        </section>
+      </main>
+
       <footer class="site-footer">
-        <p>Protótipo acadêmico. Pagamentos simulados.</p>
-        <p>Foto: <a href="https://www.pexels.com/photo/close-up-shot-of-a-person-using-a-laptop-8837800/">Yan Krukau, Pexels</a></p>
+        <p>Protótipo acadêmico · Saldos, biometria e pagamentos simulados.</p>
       </footer>
     </div>
-    <script src="https://vlibras.gov.br/app/vlibras-plugin.js" defer></script>
+
+    <div vw class="enabled">
+      <div vw-access-button class="active"></div>
+      <div vw-plugin-wrapper><div class="vw-plugin-top-wrapper"></div></div>
+    </div>
+    <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+    <script>if (window.VLibras) new window.VLibras.Widget('https://vlibras.gov.br/app');</script>
   </body>
 </html>

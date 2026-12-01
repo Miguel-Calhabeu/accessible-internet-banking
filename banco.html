@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="pt-BR" data-mode="acessivel">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Início | Banco CLARO</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./palette.css" />
+    <link rel="stylesheet" href="./base.css" />
+    <link rel="stylesheet" href="./banco.css" />
+    <script src="./a11y.js" defer></script>
+    <script src="./banco.js" defer></script>
+  </head>
+  <body>
+    <div class="phone">
+      <header class="site-header">
+        <div class="brand-row">
+          <a class="logo" href="./index.html"><span class="brand-mark" aria-hidden="true">C</span>Banco CLARO</a>
+          <button type="button" class="tool" id="settings-toggle" aria-expanded="false" aria-controls="settings-panel">Configurações</button>
+        </div>
+        <div class="a11y-bar" role="group" aria-label="Recursos de acessibilidade">
+          <button type="button" class="tool" id="font-smaller"><span aria-hidden="true">A− </span>Diminuir fonte</button>
+          <button type="button" class="tool" id="font-larger"><span aria-hidden="true">A+ </span>Aumentar fonte</button>
+          <button type="button" class="tool" id="contrast" aria-pressed="false">Alto contraste</button>
+          <button type="button" class="tool" id="libras">Traduzir para Libras</button>
+        </div>
+        <p class="font-status" id="font-status" role="status">Tamanho da fonte: 100%</p>
+        <section class="settings" id="settings-panel" aria-labelledby="settings-title" hidden>
+          <h2 id="settings-title">Configurações da demonstração</h2>
+          <div class="setting-row">
+            <span id="mode-label">Recursos de acessibilidade</span>
+            <span class="switch-wrap">
+              <button type="button" class="switch" id="mode-switch" role="switch" aria-checked="true" aria-labelledby="mode-label" aria-describedby="mode-hint"></button>
+              <span id="mode-state" aria-hidden="true">Ligados</span>
+            </span>
+          </div>
+          <p class="settings-hint" id="mode-hint">Desligue para ver a versão sem acessibilidade, usada na comparação com participantes. A simulação recomeça ao trocar.</p>
+          <button type="button" class="tool" id="reset-sim">Reiniciar simulação</button>
+          <p class="settings-hint" id="reset-status" role="status"></p>
+        </section>
+      </header>
+
+      <main id="app"></main>
+
+      <footer class="site-footer">
+        <p>Protótipo acadêmico · Saldos, biometria e pagamentos simulados.</p>
+        <p>Foto: <a href="https://www.pexels.com/photo/close-up-shot-of-a-person-using-a-laptop-8837800/">Yan Krukau, Pexels</a></p>
+      </footer>
+    </div>
+
+    <div vw class="enabled">
+      <div vw-access-button class="active"></div>
+      <div vw-plugin-wrapper><div class="vw-plugin-top-wrapper"></div></div>
+    </div>
+    <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+    <script>if (window.VLibras) new window.VLibras.Widget('https://vlibras.gov.br/app');</script>
+  </body>
+</html>

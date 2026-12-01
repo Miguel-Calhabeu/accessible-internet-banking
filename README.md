@@ -1,6 +1,8 @@
-# Internet Banking • Acessibilidade TEA
+# Banco CLARO • Internet banking acessível
 
-Protótipo estático em HTML, CSS e JavaScript para simular o pagamento total ou mínimo de uma fatura e comparar três casos de acessibilidade.
+Protótipo estático em HTML, CSS e JavaScript de um internet banking em que a
+pessoa paga a fatura do cartão de crédito. Projeto final de SCC0580
+(Acessibilidade em Sistemas Computacionais), com foco em pessoas idosas e autistas.
 
 ## Executar
 
@@ -10,17 +12,36 @@ Na pasta do projeto:
 python3 -m http.server 8000
 ```
 
-Abra `http://localhost:8000/intro.html` no navegador para começar pela digital
-simulada. O botão **Abrir banco** leva à tela inicial.
+Abra `http://localhost:8000`. O VLibras e a fotografia precisam de conexão à internet.
 
-## Projeto final de acessibilidade
+## Caminho feliz
 
-Na tela inicial, escolha **Pagar fatura** e siga as etapas de escolha do valor,
-revisão e comprovante. Os cartões em **Comparar os casos** abrem as telas com a
-alternância entre Problema e Solução. Os controles de fonte e contraste estão no cabeçalho.
-O VLibras e a fotografia precisam de conexão à internet.
+1. `index.html`: digital simulada (segurar o sensor, ou **Entrar sem a digital**)
+   e apresentação da tarefa. **Abrir banco** leva ao banco.
+2. `banco.html`: início → **Pagar fatura** → escolher valor → conferir → comprovante.
 
-- [Documento complementar em PDF](docs/entrega.pdf)
-- [Versão editável do documento](docs/entrega.html)
+O cabeçalho de todas as páginas tem aumento e diminuição da fonte, alto contraste
+e tradução para Libras. As preferências ficam salvas no navegador.
 
-O repositório contém um workflow para publicar a branch `main` no GitHub Pages.
+## Comparação gravada
+
+Em **Configurações → Recursos de acessibilidade**, a chave liga a versão sem
+acessibilidade, que reúne as barreiras dos casos "Problema" das entregas
+anteriores. Para preparar uma sessão direto por link:
+
+- `banco.html?modo=acessivel`
+- `banco.html?modo=nao-acessivel`
+
+**Reiniciar simulação** devolve a fatura ao estado em aberto entre participantes.
+
+## Arquivos
+
+| Arquivo | Função |
+|---|---|
+| `palette.css` | Tokens de cor, normais e de alto contraste |
+| `base.css` / `a11y.js` | Cabeçalho, recursos de acessibilidade, configurações e rodapé compartilhados |
+| `index.html`, `intro.css`, `intro.js` | Entrada com digital simulada |
+| `banco.html`, `banco.css`, `banco.js` | Banco nas versões acessível e sem acessibilidade |
+| `docs/entrega.html` / `docs/entrega.pdf` | Documento complementar da entrega |
+
+O workflow em `.github/workflows/static.yml` publica a branch `main` no GitHub Pages.
