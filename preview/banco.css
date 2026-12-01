@@ -10,6 +10,8 @@
 .small { font-size: .875rem; }
 .big-value { font-size: 2rem; font-weight: 800; line-height: 1.15; }
 
+.photo { display: block; inline-size: 100%; block-size: auto; border: 2px solid var(--palette-border); border-radius: .75rem; }
+
 /* ── Cartões ─────────────────────── */
 
 .card.warning { border-color: var(--palette-warning-strong); background: var(--palette-warning); }

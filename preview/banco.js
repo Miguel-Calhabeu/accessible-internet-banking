@@ -126,6 +126,7 @@
     return `<form class="screen" id="choose-form" novalidate aria-labelledby="choose-title">
       ${steps(1)}
       <h1 class="title" id="choose-title" tabindex="-1">Quanto você quer pagar?</h1>
+      <img class="photo" src="./img/pagamento-cartao.jpg" alt="Casal de idosos em casa: ela usa o celular e ele segura o cartão de crédito" width="960" height="641" />
       <section class="card" aria-labelledby="summary-title">
         <h2 class="card-title" id="summary-title">Fatura de dezembro</h2>
         <p class="big-value">${brl(INVOICE)}</p>
@@ -290,7 +291,7 @@
       <p>Escolha uma opção</p>
       ${options}
       <button type="button" class="raw-cta" data-action="raw-continue">Continuar</button>
-      ${rawBanner()}
+      <div class="raw-promo blue"><strong>Parcele sem burocracia</strong><span>Aprovação em minutos, direto pelo app.</span></div>
     </div>`;
   }
 
