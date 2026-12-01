@@ -79,18 +79,18 @@ body > main {
     --page-margin-block: 1rem;
     max-width: 36rem;
     border: 2px solid var(--palette-border);
-    border-radius: 1.5rem;
+    border-radius: 1rem;
     background: var(--palette-background);
   }
-  .site-header { border-radius: 1.375rem 1.375rem 1.25rem 1.25rem; }
-  .site-footer { border-radius: 1.25rem 1.25rem 1.375rem 1.375rem; }
+  .site-header { border-radius: .875rem .875rem .625rem .625rem; }
+  .site-footer { border-radius: .625rem .625rem .875rem .875rem; }
 }
 
 /* Desktop: tela cheia, conteúdo numa coluna confortável de leitura */
 @media (min-width: 64em) {
   body { --page-margin-block: 0px; --content-max: 46rem; max-width: 100%; border: 0; border-radius: 0; }
-  .site-header { border-radius: 0 0 1.5rem 1.5rem; }
-  .site-footer { border-radius: 1.5rem 1.5rem 0 0; }
+  .site-header { border-radius: 0 0 .75rem .75rem; }
+  .site-footer { border-radius: .75rem .75rem 0 0; }
 }
 
 /* O widget flutuante fica fora das linhas do cabeçalho, conteúdo e rodapé. */
@@ -130,7 +130,7 @@ body > [vw] { position: fixed; }
   min-height: 3rem;
   padding: .7rem 1.25rem;
   border: 2px solid var(--palette-button);
-  border-radius: 1rem;
+  border-radius: .625rem;
   font-weight: 700;
 }
 
@@ -170,7 +170,7 @@ a.btn {
   display: grid;
   gap: 1rem;
   padding: max(.875rem, env(safe-area-inset-top)) var(--gutter) 1.125rem;
-  border-radius: 0 0 1.25rem 1.25rem;
+  border-radius: 0 0 .625rem .625rem;
   background: linear-gradient(160deg, #5b3fa0 0%, #4f378b 55%, #432e78 100%);
   color: var(--header-ink);
   box-shadow: 0 6px 18px rgb(41 25 82 / .18);
@@ -207,7 +207,7 @@ a.btn {
   place-items: center;
   inline-size: 2.75rem;
   block-size: 2.75rem;
-  border-radius: .875rem .875rem .875rem .3rem;
+  border-radius: .5rem .5rem .5rem .2rem;
   background: #fff;
   color: #4f378b;
   font-size: 1.375rem;
@@ -227,7 +227,7 @@ a.btn {
   min-height: 2.75rem;
   padding: .45rem .9rem;
   border: 2px solid var(--header-ink);
-  border-radius: 999px;
+  border-radius: .5rem;
   background: var(--header-chip);
   color: var(--header-ink);
   font-weight: 700;
@@ -256,7 +256,7 @@ a.btn {
   gap: .625rem;
   padding: .875rem;
   border: 1px solid rgb(255 255 255 / .28);
-  border-radius: 1rem;
+  border-radius: .625rem;
   background: rgb(0 0 0 / .14);
 }
 
@@ -288,7 +288,7 @@ a.btn {
   display: grid;
   gap: .75rem;
   padding: 1rem;
-  border-radius: 1rem;
+  border-radius: .625rem;
   background: var(--palette-surface);
   color: var(--palette-ink);
   box-shadow: 0 4px 14px rgb(0 0 0 / .2);
@@ -350,7 +350,7 @@ a.btn {
   justify-items: center;
   gap: .25rem;
   padding: 1.25rem var(--gutter) max(1.25rem, env(safe-area-inset-bottom));
-  border-radius: 1.25rem 1.25rem 0 0;
+  border-radius: .625rem .625rem 0 0;
   background: #432e78;
   color: #fff;
   font-size: .875rem;
