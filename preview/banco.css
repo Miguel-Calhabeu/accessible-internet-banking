@@ -207,15 +207,54 @@
 .raw-line { display: flex; justify-content: space-between; align-items: baseline; }
 
 .raw-banner {
-  display: grid;
-  gap: .25rem;
-  padding: 1rem;
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  max-block-size: 20rem;
+  inline-size: 100%;
   border-radius: .5rem;
   background: linear-gradient(135deg, #ff4f9a, #ffb347);
   color: #fff;
 }
 
-.raw-banner strong { font-size: 1.125rem; }
+.raw-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity .6s;
+}
+
+.raw-slide.active { opacity: 1; }
+
+.raw-slide img {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+.raw-slide-text {
+  position: absolute;
+  inset: auto 0 0;
+  display: grid;
+  gap: .125rem;
+  padding: 2.5rem 1rem 1.75rem;
+  background: linear-gradient(transparent, rgb(0 0 0 / .75));
+}
+
+.raw-slide-text strong { font-size: 1.125rem; }
+
+.raw-dots {
+  position: absolute;
+  bottom: .6rem;
+  left: 50%;
+  display: flex;
+  gap: .35rem;
+  transform: translateX(-50%);
+}
+
+.raw-dots span { inline-size: .4rem; block-size: .4rem; border-radius: 50%; background: rgb(255 255 255 / .5); }
+.raw-dots span.active { background: #fff; }
 
 .raw-tiles {
   display: grid;

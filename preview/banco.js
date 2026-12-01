@@ -219,16 +219,40 @@
 
   /* ── Versão não acessível (comparação) ───────────────── */
 
+  // Carrossel de ofertas: troca sozinho, sem pausa nem controles.
+  // Fotos do Pexels, creditadas no rodapé.
   const BANNERS = [
-    ['EMPRÉSTIMO LIBERADO!', 'Uma oferta exclusiva para você. Solicite agora.'],
-    ['SEU NOVO CARTÃO!', 'Mais benefícios e mais limite. Peça já.'],
-    ['INVISTA HOJE', 'Novas oportunidades a cada instante.'],
+    {
+      title: 'EMPRÉSTIMO LIBERADO!',
+      body: 'Até R$ 20.000,00 na hora, direto na sua conta.',
+      img: './img/banner-emprestimo.jpg',
+      alt: 'Mulher de cabelos grisalhos sorrindo enquanto olha o celular',
+      position: 'center 28%',
+    },
+    {
+      title: 'SEU NOVO CARTÃO!',
+      body: 'Mais limite e cashback em todas as compras.',
+      img: './img/banner-cartao.jpg',
+      alt: 'Casal sorrindo enquanto olha a tela de um celular',
+      position: 'center 35%',
+    },
+    {
+      title: 'INVISTA HOJE',
+      body: 'Seu dinheiro rendendo a partir de R$ 1,00.',
+      img: './img/banner-investimento.jpg',
+      alt: 'Jovem rindo enquanto usa o celular',
+      position: 'center 30%',
+    },
   ];
   let bannerIndex = 0;
 
   const rawBanner = () => {
-    const [title, body] = BANNERS[bannerIndex];
-    return `<div class="raw-banner"><strong>${title}</strong><span>${body}</span></div>`;
+    const slides = BANNERS.map((banner, index) => `<div class="raw-slide${index === bannerIndex ? ' active' : ''}">
+        <img src="${banner.img}" alt="${banner.alt}" style="object-position: ${banner.position}" />
+        <div class="raw-slide-text"><strong>${banner.title}</strong><span>${banner.body}</span></div>
+      </div>`).join('');
+    const dots = BANNERS.map((_, index) => `<span class="${index === bannerIndex ? 'active' : ''}"></span>`).join('');
+    return `<div class="raw-banner">${slides}<div class="raw-dots" aria-hidden="true">${dots}</div></div>`;
   };
 
   function rawHome() {
@@ -421,10 +445,16 @@
 
   // Ofertas que trocam sozinhas, sem pausa: barreira da versão não acessível.
   setInterval(() => {
-    const banner = app.querySelector('.raw-banner');
-    if (!banner) return;
+    const banners = app.querySelectorAll('.raw-banner');
+    if (!banners.length) return;
     bannerIndex = (bannerIndex + 1) % BANNERS.length;
-    banner.outerHTML = rawBanner();
+    // Só troca as classes, para as fotos não recarregarem a cada volta.
+    banners.forEach(banner => {
+      banner.querySelectorAll('.raw-slide, .raw-dots span').forEach(element => {
+        const position = [...element.parentElement.children].filter(child => child.tagName === element.tagName).indexOf(element);
+        element.classList.toggle('active', position === bannerIndex);
+      });
+    });
   }, 4000);
 
   const restart = () => {
