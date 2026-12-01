@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<title>Projeto final de acessibilidade • Banco CLARO</title>
+<style>
+  @page { size: A4; margin: 18mm; }
+  body { max-width: 46rem; margin: 2rem auto; padding: 0 1rem; font: 11pt/1.45 Arial, sans-serif; color: #182536; }
+  h1, h2 { color: #4f378b; line-height: 1.2; }
+  h1 { font-size: 24pt; }
+  h2 { font-size: 15pt; break-after: avoid; }
+  li + li { margin-top: .25rem; }
+  a { color: #4f378b; }
+  .pending { padding: .25rem .5rem; border: 2px dashed #8a5a00; background: #fff0d6; }
+  @media print { body { margin: 0; padding: 0; } }
+</style>
+<main>
+<h1>Projeto final de acessibilidade</h1>
+<p>Banco CLARO · Internet banking acessível · Pagamento da fatura do cartão</p>
+
+<h2>Estrutura da solução</h2>
+<p>A solução simula um internet banking completo, e não mais três casos separados. A pessoa entra pela tela de boas-vindas, desbloqueia com uma digital simulada e usa o banco para cumprir uma tarefa real: pagar a fatura do cartão. As telas “Problema” das entregas anteriores viraram uma versão sem acessibilidade do mesmo banco, acionada em <strong>Configurações</strong>. Assim o grupo grava o mesmo participante fazendo a mesma tarefa nas duas versões e compara.</p>
+
+<h2>Caminho feliz</h2>
+<ol>
+  <li>Em <strong>Entre com sua digital</strong>, toque e segure o sensor até o círculo se completar, ou escolha <strong>Entrar sem a digital</strong>. Pelo teclado, Enter ou Espaço também desbloqueiam.</li>
+  <li>Leia a tarefa em <strong>Boas-vindas ao Banco CLARO</strong> e selecione <strong>Abrir banco</strong>.</li>
+  <li>Na tela inicial, confira o saldo e, no cartão da fatura de dezembro (R$ 1.500,00), selecione <strong>Pagar fatura</strong>.</li>
+  <li>Em <strong>Quanto você quer pagar?</strong> (etapa 1 de 3), escolha <strong>Pagamento total · R$ 1.500,00</strong> e selecione <strong>Continuar</strong>.</li>
+  <li>Em <strong>Confira antes de pagar</strong> (etapa 2 de 3), revise o valor, a conta e o saldo depois do pagamento. Use <strong>Alterar valor</strong> se quiser voltar.</li>
+  <li>Selecione <strong>Confirmar pagamento de R$ 1.500,00</strong> e confira o comprovante <strong>Fatura paga</strong> (etapa 3 de 3).</li>
+  <li>Em <strong>Voltar ao início</strong>, a fatura aparece como paga e o pagamento entra nas últimas movimentações.</li>
+</ol>
+<p>Caminhos alternativos: <strong>Pagamento mínimo</strong> e <strong>Outro valor</strong> (campo com máscara de moeda) passam pela mesma revisão, com aviso do saldo que vai para a próxima fatura com juros.</p>
+
+<h2>Versão sem acessibilidade (comparação)</h2>
+<p>Em <strong>Configurações → Recursos de acessibilidade</strong>, a chave desliga a versão acessível; o link <code>banco.html?modo=nao-acessivel</code> já abre nesse modo. A simulação recomeça ao trocar, e <strong>Reiniciar simulação</strong> devolve a fatura ao estado em aberto entre participantes. Essa versão reúne as barreiras dos casos anteriores: ofertas que trocam sozinhas sem pausa, opções ambíguas (“Integral”, “Financiamento”) com o mínimo já marcado, confirmação sem revisão nem valor no botão, texto pequeno e de baixo contraste, opções clicáveis só com mouse e foco que não acompanha a troca de tela. Os botões de fonte, contraste e Libras ficam ocultos. Essa versão existe só para a comparação e não faz parte da entrega acessível.</p>
+
+<h2>Público-alvo e nível de uso</h2>
+<p>A versão acessível foi projetada para que pessoas idosas e autistas paguem a fatura com autonomia. A tarefa é apresentada antes de abrir o banco. Uma etapa por tela, com indicador de progresso, reduz a carga de memória. Os valores e as consequências de cada opção aparecem por extenso. A revisão permite corrigir a escolha. Não há ofertas no caminho do pagamento. Os controles de fonte, contraste e Libras ficam no mesmo lugar em todas as telas.</p>
+<p class="pending"><strong>Declaração:</strong> a avaliação com o público-alvo está prevista até 08/12/2026. Depois dela, o grupo deve registrar aqui, para cada etapa, se as pessoas participantes concluíram sem ajuda, com ajuda ou com barreiras, nas duas versões, confrontando com as personas e os desafios das entregas anteriores.</p>
+
+<h2>Identidade visual e conteúdo</h2>
+<p>A implementação manteve a marca CLARO, a paleta lilás e os cartões do Figma. Todas as cores vêm de <code>palette.css</code>. Os cartões ganharam borda de 2px e barra lateral colorida para que os limites não dependam só da cor. Diferenças em relação ao Figma: a tela de entrada com digital simulada é nova; a navegação entre casos foi substituída pelo banco imersivo; a chave de comparação ocupa o lugar da alternância Problema/Solução. A IA propôs essas mudanças de estrutura, e o grupo as revisou.</p>
+<p>A foto de Yan Krukau, do Pexels, aparece uma única vez, na escolha do valor, com crédito no rodapé. <a href="https://www.pexels.com/photo/close-up-shot-of-a-person-using-a-laptop-8837800/">Foto no Pexels</a>. Saldos, nomes de estabelecimentos e comprovantes são dados de simulação.</p>
+
+<h2>Critérios WCAG 2.2 aplicados</h2>
+<ul>
+  <li>1.1.1 e 3.1.1. Texto alternativo na fotografia, ícones decorativos ocultos de leitores de tela e <code>lang="pt-BR"</code> em todas as páginas.</li>
+  <li>1.3.1 e 2.4.6. Títulos, listas, <code>fieldset</code>/<code>legend</code> e lista de definições para o resumo do pagamento.</li>
+  <li>1.4.1 e 1.4.11. Estados e avisos têm texto e borda além da cor; bordas e indicadores com contraste mínimo de 3:1.</li>
+  <li>1.4.3 e 1.4.6. Contraste de texto da paleta e modo de alto contraste em preto, branco e amarelo.</li>
+  <li>1.4.4 e 1.4.10. Fonte ajustável pelos botões até 200%, sem rolagem horizontal; testado com 320px, 390px, 768px e 1280px de largura.</li>
+  <li>2.1.1, 2.4.3 e 2.4.7. Tudo operável por Tab, Enter, Espaço e setas (opções de pagamento); foco visível; o foco vai para o título a cada nova etapa.</li>
+  <li>2.4.2. O título da aba muda a cada etapa (por exemplo, “Conferir pagamento | Banco CLARO”).</li>
+  <li>2.5.8. Alvos de toque com pelo menos 24px; botões e opções de pagamento com 44px ou mais de altura.</li>
+  <li>3.2.3 e 3.2.4. Cabeçalho, barra de acessibilidade e rodapé iguais em todas as páginas.</li>
+  <li>3.3.1, 3.3.2 e 3.3.3. Campo de valor com rótulo, placeholder, máscara de moeda e mensagens de erro que dizem como corrigir.</li>
+  <li>3.3.4. Revisão obrigatória antes de confirmar o pagamento.</li>
+  <li>4.1.2 e 4.1.3. Estados expostos por WAI-ARIA e mensagens de status anunciadas.</li>
+</ul>
+<p>Não há áudio nem vídeo na solução. A tradução para Libras usa o VLibras, do governo federal. <a href="https://www.w3.org/TR/WCAG22/">WCAG 2.2 no W3C</a>.</p>
+
+<h2>WAI-ARIA</h2>
+<ul>
+  <li><strong>Alto contraste</strong>: <code>aria-pressed</code> informa se o modo está ligado.</li>
+  <li><strong>Recursos de acessibilidade</strong> (Configurações): <code>role="switch"</code> com <code>aria-checked</code> indica se a versão acessível está ligada.</li>
+  <li><strong>Configurações</strong>: <code>aria-expanded</code> e <code>aria-controls</code> dizem se o painel está aberto e qual painel o botão controla.</li>
+  <li><strong>Etapas do pagamento</strong>: <code>aria-current="step"</code> marca a etapa atual.</li>
+  <li><strong>Valor a pagar</strong>: <code>aria-invalid</code> e <code>aria-describedby</code> ligam o campo à dica e à mensagem de erro; os erros usam <code>role="alert"</code>.</li>
+  <li><strong>Tamanho da fonte</strong>: <code>role="status"</code> anuncia o percentual, e <code>aria-disabled</code> sinaliza o mínimo e o máximo.</li>
+  <li><strong>Barra de acessibilidade</strong>: <code>role="group"</code> com <code>aria-label</code> agrupa os controles.</li>
+</ul>
+
+<h2>Tecnologias e uso de IA</h2>
+<p>HTML, CSS e JavaScript sem frameworks, Figma, VLibras e GitHub Actions para publicação no GitHub Pages.</p>
+<ul>
+  <li><strong>OpenAI Codex</strong>: recebeu “preciso colocar isso no projeto”, com o checklist da disciplina anexado, e orientou as primeiras melhorias de interface.</li>
+  <li><strong>Claude Code (Anthropic)</strong>: recebeu o pedido de juntar as branches do grupo (intro, paleta e happy path), corrigir as pendências do checklist e refatorar a aplicação para “uma experiência imersiva no internet banking”, com as acessibilidades exigidas no caminho feliz e uma configuração para alternar para um modo não acessível, a fim de comparar a gravação do usuário nos dois cenários. A IA também revisou este documento.</li>
+</ul>
+
+<h2>Links e avaliação</h2>
+<p>Protótipo publicado: <a href="https://miguel-calhabeu.github.io/accessible-internet-banking/">miguel-calhabeu.github.io/accessible-internet-banking</a>. Versão para comparação: <a href="https://miguel-calhabeu.github.io/accessible-internet-banking/banco.html?modo=nao-acessivel">banco.html?modo=nao-acessivel</a>.</p>
+<p>O grupo acompanha a avaliação com pelo menos uma pessoa do público-alvo e envia os formulários e a imagem previstos no checklist até 08/12/2026.</p>
+<p class="pending"><strong>Link público do Figma:</strong> inserir aqui antes da entrega.</p>
+</main>
