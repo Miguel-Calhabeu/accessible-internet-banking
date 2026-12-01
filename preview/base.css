@@ -15,7 +15,6 @@
 
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
-body { margin: 0; }
 p, h1, h2, h3, ol, ul, dl, dd, figure, fieldset { margin: 0; }
 button, input { font: inherit; }
 button { cursor: pointer; }
@@ -47,6 +46,94 @@ h1[tabindex="-1"]:focus { outline: none; }
   background: var(--palette-surface);
   color: var(--palette-ink);
   font-weight: 700;
+}
+
+/* ── Moldura e componentes compartilhados ── */
+
+body {
+  --page-margin-block: 0px;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 1rem;
+  max-width: 100%;
+  min-height: calc(100vh - 2 * var(--page-margin-block));
+  min-height: calc(100dvh - 2 * var(--page-margin-block));
+  margin: var(--page-margin-block) auto;
+  padding: clamp(.75rem, 4vw, 1.75rem);
+  border: 2px solid var(--palette-border);
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 30em) { body { max-width: 30rem; } }
+@media (min-width: 48em) { body { --page-margin-block: 1rem; max-width: 36rem; } }
+@media (min-width: 64em) { body { --page-margin-block: 0px; max-width: 100%; border: none; padding: 1rem 2rem; } }
+
+/* O widget flutuante fica fora das linhas do cabeçalho, conteúdo e rodapé. */
+body > [vw] { position: fixed; }
+
+.screen { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+
+.title { font-size: 1.75rem; line-height: 1.2; }
+.muted { color: var(--palette-secondary); }
+
+.card {
+  position: relative;
+  display: grid;
+  gap: .375rem;
+  padding: 1rem 1rem 1rem 1.375rem;
+  border: 2px solid var(--palette-border);
+  border-radius: .75rem;
+  background: var(--palette-card);
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  inline-size: 6px;
+  border-radius: .6rem 0 0 .6rem;
+  background: var(--palette-border);
+}
+
+.card.brand { border-color: var(--palette-accent); background: var(--palette-lavender); }
+.card.brand::before { background: var(--palette-accent); }
+.card-title { font-size: 1.125rem; font-weight: 700; }
+
+.btn {
+  inline-size: 100%;
+  min-height: 3rem;
+  padding: .7rem 1.25rem;
+  border: 2px solid var(--palette-button);
+  border-radius: 1rem;
+  font-weight: 700;
+}
+
+.btn.primary { background: var(--palette-button); color: var(--palette-on-button); }
+
+a.btn {
+  display: grid;
+  place-items: center;
+  text-align: center;
+  text-decoration: none;
+}
+
+.welcome-photo {
+  justify-self: center;
+  inline-size: min(100%, 30rem);
+}
+
+.welcome-photo img {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  border: 2px solid var(--palette-border);
+  border-radius: .75rem;
+}
+
+.welcome-photo figcaption {
+  margin-block-start: .375rem;
+  font-size: .875rem;
 }
 
 /* ── Cabeçalho (cores fixas para consistência) ── */

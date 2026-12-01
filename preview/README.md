@@ -39,7 +39,7 @@ anteriores. Para preparar uma sessão direto por link:
 |---|---|
 | `palette.css` | Tokens de cor, normais e de alto contraste |
 | `base.css` / `a11y.js` | Cabeçalho, recursos de acessibilidade, configurações e rodapé compartilhados |
-| `index.html`, `intro.css` | Boas-vindas e apresentação da tarefa |
+| `index.html` | Boas-vindas e apresentação da tarefa |
 | `banco.html`, `banco.css`, `banco.js` | Banco nas versões acessível e sem acessibilidade |
 | `docs/entrega.html` / `docs/entrega.pdf` | Documento complementar da entrega |
 

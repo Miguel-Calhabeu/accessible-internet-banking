@@ -7,7 +7,6 @@
     <link rel="icon" href="data:," />
     <link rel="stylesheet" href="./palette.css" />
     <link rel="stylesheet" href="./base.css" />
-    <link rel="stylesheet" href="./intro.css" />
     <script src="./a11y.js" defer></script>
   </head>
   <body>
@@ -36,13 +35,20 @@
       </section>
     </header>
 
-    <main class="intro-main" id="conteudo-principal" tabindex="-1">
-      <section id="about" class="intro-step" aria-labelledby="about-title">
-        <h1 id="about-title">Boas-vindas ao Banco CLARO</h1>
-        <p>Neste protótipo você vai usar um internet banking. Os saldos e os pagamentos são simulados.</p>
-        <p class="task"><strong>Sua tarefa:</strong> pagar a fatura de dezembro do seu cartão de crédito, de R$ 1.500,00.</p>
-        <p class="a11y-hint">No topo da tela você pode aumentar ou diminuir a fonte, ligar o alto contraste e pedir a tradução para Libras.</p>
-        <a class="open-bank" href="./banco.html">Abrir banco <span aria-hidden="true">→</span></a>
+    <main id="conteudo-principal" tabindex="-1">
+      <section class="screen" aria-labelledby="about-title">
+        <h1 class="title" id="about-title">Boas-vindas ao Banco CLARO</h1>
+        <figure class="welcome-photo">
+          <img src="./notebook.jpg" alt="Mãos digitando em um notebook ao lado de um caderno" width="960" height="640" />
+          <figcaption class="muted">Foto ilustrativa de <a href="https://www.pexels.com/photo/close-up-shot-of-a-person-using-a-laptop-8837800/">Yan Krukau, Pexels</a></figcaption>
+        </figure>
+        <p class="muted">Neste protótipo você vai usar um internet banking. Os saldos e os pagamentos são simulados.</p>
+        <section class="card brand" aria-labelledby="task-title">
+          <h2 class="card-title" id="task-title">Sua tarefa</h2>
+          <p>Pague a fatura de dezembro do seu cartão de crédito, de R$ 1.500,00.</p>
+        </section>
+        <p class="a11y-hint muted">No topo da tela você pode aumentar ou diminuir a fonte, ligar o alto contraste e pedir a tradução para Libras.</p>
+        <a class="btn primary" href="./banco.html">Abrir banco</a>
       </section>
     </main>
 
