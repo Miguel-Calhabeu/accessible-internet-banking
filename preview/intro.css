@@ -63,11 +63,86 @@
 .intro-step p { color: var(--intro-soft); }
 .intro-step .task { color: var(--intro-ink); }
 
-.open-bank {
+.unlock-copy {
+  display: grid;
+  flex: 1;
+  align-content: center;
+  gap: .75rem;
+  padding-block: 1.5rem;
+}
+
+.unlock-controls {
+  display: grid;
+  justify-items: center;
+  gap: .875rem;
+  padding-bottom: clamp(.5rem, 3dvh, 2rem);
+}
+
+#fingerprint {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 6rem;
+  height: 6rem;
+  max-width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--color-brand-500);
+  color: var(--intro-ink);
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+:root.high-contrast #fingerprint { border: 2px solid var(--intro-soft); background: var(--hc-background); }
+
+#fingerprint svg { pointer-events: none; }
+.fingerprint-icon { width: 52%; }
+
+.fingerprint-ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  fill: none;
+  stroke: var(--intro-soft);
+  stroke-width: 2;
+}
+
+.fingerprint-progress {
+  stroke: var(--intro-ink);
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  transform: rotate(-90deg);
+  transform-origin: center;
+}
+
+#fingerprint[data-holding] { background: var(--color-brand-400); }
+:root.high-contrast #fingerprint[data-holding] { background: var(--hc-card); }
+#fingerprint[data-holding] .fingerprint-progress { animation: read-fingerprint var(--hold-duration) linear both; }
+
+@keyframes read-fingerprint { to { stroke-dashoffset: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  #fingerprint[data-holding] .fingerprint-progress { animation: none; stroke-dashoffset: 0; }
+}
+
+#skip-hold, .open-bank {
   min-height: 2.75rem;
   padding: .7rem 1rem;
   border-radius: .75rem;
   font-weight: 700;
+}
+
+#skip-hold {
+  border: 0;
+  background: transparent;
+  color: var(--intro-ink);
+  text-decoration: underline;
+  text-underline-offset: .25em;
 }
 
 #about { justify-content: center; gap: 1rem; padding-block: 1.5rem; }
