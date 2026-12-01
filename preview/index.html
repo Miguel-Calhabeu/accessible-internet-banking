@@ -3,15 +3,15 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <title>Entrar | Banco CLARO</title>
+    <title>Boas-vindas | Banco CLARO</title>
     <link rel="icon" href="data:," />
     <link rel="stylesheet" href="./palette.css" />
     <link rel="stylesheet" href="./base.css" />
     <link rel="stylesheet" href="./intro.css" />
     <script src="./a11y.js" defer></script>
-    <script src="./intro.js" defer></script>
   </head>
   <body>
+    <a class="skip-link" href="#conteudo-principal">Ir para o conteúdo</a>
     <header class="site-header" role="banner">
       <div class="brand-row">
         <a class="logo" href="./index.html" aria-label="Página inicial do Banco CLARO"><span class="brand-mark" aria-hidden="true">C</span><span>Banco CLARO</span></a>
@@ -36,10 +36,10 @@
       </section>
     </header>
 
-    <main class="intro-main">
+    <main class="intro-main" id="conteudo-principal" tabindex="-1">
       <section id="about" class="intro-step" aria-labelledby="about-title">
-        <h1 id="about-title" tabindex="-1">Boas-vindas ao Banco CLARO</h1>
-        <p>Neste protótipo você vai usar um internet banking. Os saldos, a digital e os pagamentos são simulados: nada é cobrado de verdade.</p>
+        <h1 id="about-title">Boas-vindas ao Banco CLARO</h1>
+        <p>Neste protótipo você vai usar um internet banking. Os saldos e os pagamentos são simulados.</p>
         <p class="task"><strong>Sua tarefa:</strong> pagar a fatura de dezembro do seu cartão de crédito, de R$ 1.500,00.</p>
         <p class="a11y-hint">No topo da tela você pode aumentar ou diminuir a fonte, ligar o alto contraste e pedir a tradução para Libras.</p>
         <a class="open-bank" href="./banco.html">Abrir banco <span aria-hidden="true">→</span></a>
@@ -47,7 +47,7 @@
     </main>
 
     <footer class="site-footer" role="contentinfo">
-      <p>Protótipo acadêmico · Saldos, biometria e pagamentos simulados.</p>
+      <p>Protótipo acadêmico · Saldos e pagamentos simulados.</p>
     </footer>
 
     <div vw class="enabled">

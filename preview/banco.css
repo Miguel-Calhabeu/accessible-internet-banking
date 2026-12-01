@@ -76,6 +76,7 @@ body {
 .tag.warning { color: var(--palette-warning-strong); }
 .tag.success { color: var(--palette-success-strong); }
 .option .tag { display: table; margin-bottom: .25rem; }
+.option .tag.warning { background: var(--palette-warning); }
 
 /* ── Botões ──────────────────────── */
 
@@ -129,8 +130,6 @@ body {
 .steps li.done .step-badge { background: var(--palette-lavender); }
 
 /* ── Escolha do valor ────────────── */
-
-.photo { display: block; inline-size: 100%; block-size: auto; border-radius: .75rem; }
 
 .options { display: grid; gap: .75rem; min-inline-size: 0; padding: 0; border: 0; }
 
@@ -212,7 +211,8 @@ body {
 .money:has([aria-invalid="true"]) { border-color: var(--palette-error); border-width: 3px; }
 
 .error { color: var(--palette-error); font-weight: 700; }
-.error:empty { display: none; }
+/* Mantenha a região de alerta disponível antes de inserir o erro. */
+.error:empty { position: absolute; }
 
 /* ── Resumo e movimentações ──────── */
 

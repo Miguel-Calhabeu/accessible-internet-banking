@@ -12,12 +12,11 @@ Na pasta do projeto:
 python3 -m http.server 8000
 ```
 
-Abra `http://localhost:8000`. O VLibras e a fotografia precisam de conexão à internet.
+Abra `http://localhost:8000`. O VLibras precisa de conexão à internet.
 
 ## Caminho feliz
 
-1. `index.html`: digital simulada (segurar o sensor, ou **Entrar sem a digital**)
-   e apresentação da tarefa. **Abrir banco** leva ao banco.
+1. `index.html`: apresentação da tarefa. **Abrir banco** leva ao banco.
 2. `banco.html`: início → **Pagar fatura** → escolher valor → conferir → comprovante.
 
 O cabeçalho de todas as páginas tem aumento e diminuição da fonte, alto contraste
@@ -40,7 +39,7 @@ anteriores. Para preparar uma sessão direto por link:
 |---|---|
 | `palette.css` | Tokens de cor, normais e de alto contraste |
 | `base.css` / `a11y.js` | Cabeçalho, recursos de acessibilidade, configurações e rodapé compartilhados |
-| `index.html`, `intro.css`, `intro.js` | Entrada com digital simulada |
+| `index.html`, `intro.css` | Boas-vindas e apresentação da tarefa |
 | `banco.html`, `banco.css`, `banco.js` | Banco nas versões acessível e sem acessibilidade |
 | `docs/entrega.html` / `docs/entrega.pdf` | Documento complementar da entrega |
 

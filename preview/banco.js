@@ -38,7 +38,7 @@
   let state = freshState();
   const accessible = () => window.ClaroA11y?.accessible ?? true;
 
-  const choiceLabel = choice => ({ total: 'Pagamento total', minimum: 'Pagamento mínimo', other: 'Outro valor' })[choice];
+  const choiceLabel = choice => ({ total: 'Pagamento total', minimum: 'Pagamento parcial', other: 'Outro valor' })[choice];
 
   /* ── Peças da versão acessível ───────────────────────── */
 
@@ -84,9 +84,9 @@
     }
     return `<section class="card brand" aria-labelledby="invoice-title">
       <h2 class="card-title" id="invoice-title">Fatura de dezembro do ${CARD}</h2>
-      <p class="big-value">${brl(INVOICE)}</p>
-      <p>Vence em ${DUE}.</p>
-      <button type="button" class="btn primary" data-action="start">Pagar fatura</button>
+      <p class="big-value" id="invoice-amount">${brl(INVOICE)}</p>
+      <p id="invoice-due">Vence em ${DUE}.</p>
+      <button type="button" class="btn primary" data-action="start" aria-describedby="invoice-title invoice-amount invoice-due">Pagar fatura</button>
     </section>`;
   }
 
@@ -116,17 +116,16 @@
 
   function option(value, title, body, tag = '') {
     return `<label class="option">
-      <input type="radio" name="amount" value="${value}"${state.choice === value ? ' checked' : ''} aria-describedby="option-${value}-body" />
-      <span class="option-title">${tag}${title}</span>
+      <input type="radio" name="amount" value="${value}"${state.choice === value ? ' checked' : ''} aria-labelledby="option-${value}-title" aria-describedby="option-${value}-body" />
+      <span class="option-title">${tag}<span id="option-${value}-title">${title}</span></span>
       <span class="option-body" id="option-${value}-body">${body}</span>
     </label>`;
   }
 
   function choose() {
-    return `<form class="screen" id="choose-form" novalidate role="region" aria-label="Escolha do valor a pagar">
+    return `<form class="screen" id="choose-form" novalidate aria-labelledby="choose-title">
       ${steps(1)}
-      <h1 class="title" tabindex="-1">Quanto você quer pagar?</h1>
-      <img class="photo" src="https://images.pexels.com/photos/8837800/pexels-photo-8837800.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=960" alt="Pessoa usando um notebook ao lado de um caderno sobre a mesa" width="960" height="640" />
+      <h1 class="title" id="choose-title" tabindex="-1">Quanto você quer pagar?</h1>
       <section class="card" aria-labelledby="summary-title">
         <h2 class="card-title" id="summary-title">Fatura de dezembro</h2>
         <p class="big-value">${brl(INVOICE)}</p>
@@ -135,7 +134,7 @@
       <fieldset class="options" aria-describedby="choice-error">
         <legend>Escolha uma forma de pagamento</legend>
         ${option('total', `Pagamento total · ${brl(INVOICE)}`, 'Quita a fatura. Não sobra saldo nem cobrança de juros.', '<span class="tag brand">Quita a fatura</span>')}
-        ${option('minimum', `Pagamento mínimo · ${brl(MINIMUM)}`, `Restam ${brl(INVOICE - MINIMUM)} para a próxima fatura, com juros e encargos.`)}
+        ${option('minimum', `${choiceLabel('minimum')} · ${brl(MINIMUM)}`, `Ficam ${brl(INVOICE - MINIMUM)} em aberto para a próxima fatura, com juros e encargos.`, '<span class="tag warning">Fica saldo em aberto</span>')}
         <div class="option-group">
           ${option('other', 'Outro valor', `Qualquer valor entre ${brl(MINIMUM)} e ${brl(INVOICE)}. O que faltar vai para a próxima fatura, com juros.`)}
           <div class="field">
@@ -160,12 +159,12 @@
   function review() {
     const rest = round(INVOICE - state.amount);
     const notice = rest > 0
-      ? `<div class="card warning" role="alert">
+      ? `<div class="card warning" id="payment-consequence">
           <span class="tag warning">Atenção</span>
           <p class="card-title">A fatura não será quitada</p>
           <p>${brl(rest)} vão para a próxima fatura, com juros e encargos. Se puder, escolha o pagamento total.</p>
         </div>`
-      : '<p role="status">Este pagamento quita a fatura. Não fica nada em aberto.</p>';
+      : '<p id="payment-consequence">Este pagamento quita a fatura. Não fica nada em aberto.</p>';
 
     return `<div class="screen" role="region" aria-label="Revisão do pagamento">
       ${steps(2)}
@@ -183,7 +182,7 @@
       </section>
       ${notice}
       <div class="actions">
-        <button type="button" class="btn primary" data-action="confirm">Confirmar pagamento de ${brl(state.amount)}</button>
+        <button type="button" class="btn primary" data-action="confirm" aria-describedby="payment-consequence">Confirmar pagamento de ${brl(state.amount)}</button>
         <button type="button" class="btn secondary" data-action="change">Alterar valor</button>
       </div>
     </div>`;
@@ -372,6 +371,10 @@
     if (event.target.name !== 'amount') return;
     state.choice = event.target.value;
     app.querySelector('#choice-error').textContent = '';
+    if (state.choice !== 'other') {
+      app.querySelector('#custom-amount').removeAttribute('aria-invalid');
+      app.querySelector('#custom-error').textContent = '';
+    }
   });
 
   function showError(element, message) {
