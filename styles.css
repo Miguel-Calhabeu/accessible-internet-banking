@@ -36,7 +36,7 @@
 }
 
 * { box-sizing: border-box; }
-body { margin: 0; padding: clamp(8px, 3vw, 24px); }
+body { margin: 0; padding: clamp(8px, 3vw, 24px); overflow-x: hidden; }
 p, h1, h2 { margin: 0; }
 a { color: var(--accent); }
 button { font: inherit; cursor: pointer; }
@@ -44,7 +44,7 @@ button { font: inherit; cursor: pointer; }
 button, a { overflow-wrap: anywhere; }
 
 .phone {
-  max-width: 484px;
+  max-width: 100%;
   margin-inline: auto;
   padding: clamp(.75rem, 4vw, 1.75rem);
   border: 2px solid var(--border);
@@ -54,14 +54,23 @@ button, a { overflow-wrap: anywhere; }
 }
 
 .accessibility {
-  padding-bottom: 1rem;
-  border-bottom: 1px solid var(--border);
+  padding: .75rem;
+  background: #4f378b;
+  color: #fff;
+  border-bottom: 2px solid #6750a4;
+  margin: -1rem -1rem 0;
 }
 
 .site-footer {
-  padding-top: 1rem;
-  border-top: 1px solid var(--border);
+  display: grid;
+  gap: .25rem;
+  padding: .75rem;
+  background: #4f378b;
+  color: #fff;
+  font-size: .875rem;
+  margin: 0 -1rem -1rem;
 }
+.site-footer a { color: #ffea62; }
 
 .accessibility-controls, .controls, .comparison {
   display: flex;
@@ -70,23 +79,19 @@ button, a { overflow-wrap: anywhere; }
   gap: .5rem;
 }
 
-.accessibility-controls button, .mode-label, .back {
+.accessibility-controls button {
   min-height: 2.75rem;
   padding: .4rem .65rem;
-  border: 1px solid var(--accent);
-  border-radius: .5rem;
-  background: var(--surface);
-  color: var(--accent);
+  border: 2px solid #fff;
+  background: transparent;
+  color: #fff;
   font-weight: 700;
 }
-button[aria-disabled="true"] { border-style: dashed; color: var(--secondary); cursor: default; }
-#contrast[aria-pressed="true"], .mode-label[aria-pressed="true"], .back[aria-pressed="true"] {
-  background: var(--button);
-  color: var(--on-button);
-}
+.accessibility-controls button[aria-disabled="true"] { border-style: dashed; color: #c4b5e8; cursor: default; }
+#contrast[aria-pressed="true"] { border-color: #ffea62; background: #ffea62; color: #000; }
+.accessibility-controls a { color: #c4b5e8; }
 
-#font-status, .site-footer { font-size: .875rem; }
-#font-status { margin-top: .5rem; }
+#font-status { font-size: .875rem; color: #c4b5e8; margin-top: .5rem; }
 #app { margin-block: 1rem; }
 
 .controls { justify-content: space-between; margin-bottom: 1rem; }
@@ -95,7 +100,6 @@ button[aria-disabled="true"] { border-style: dashed; color: var(--secondary); cu
   width: 3rem;
   min-height: 2.75rem;
   border: 1px solid var(--border);
-  border-radius: 2rem;
   background: var(--surface);
 }
 .switch::after {

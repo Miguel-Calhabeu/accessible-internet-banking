@@ -5,22 +5,20 @@
    da cor: WCAG 1.4.1 e 1.4.11.
    ─────────────────────────────────── */
 
-body { padding: clamp(8px, 3vw, 24px); }
-
-.phone {
+body {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
   gap: 1rem;
-  max-width: 30rem;
-  margin-inline: auto;
+  max-width: 100%;
+  min-height: 100vh;
+  margin: 0 auto;
   padding: clamp(.75rem, 4vw, 1.75rem);
   border: 2px solid var(--palette-border);
-  border-radius: 24px;
-  background: var(--palette-surface);
   overflow-wrap: anywhere;
 }
 
-@media (min-width: 48em) { .phone { max-width: 36rem; } }
+@media (min-width: 30em) { body { max-width: 30rem; } }
+@media (min-width: 48em) { body { max-width: 36rem; margin: 1rem auto; } }
+@media (min-width: 64em) { body { max-width: 100%; border: none; margin: 0; padding: 1rem 2rem; } }
 
 .screen { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; }
 
@@ -135,6 +133,13 @@ body { padding: clamp(8px, 3vw, 24px); }
 .photo { display: block; inline-size: 100%; block-size: auto; border-radius: .75rem; }
 
 .options { display: grid; gap: .75rem; min-inline-size: 0; padding: 0; border: 0; }
+
+.option-group {
+  display: grid;
+  border: 2px solid var(--palette-border);
+  border-radius: .75rem;
+  background: var(--palette-surface);
+}
 .options legend { margin-bottom: .75rem; padding: 0; font-size: 1.125rem; font-weight: 700; }
 
 .option-group {

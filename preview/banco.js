@@ -99,7 +99,7 @@
       </li>`;
     }).join('');
 
-    return `<div class="screen">
+    return `<div class="screen" role="region" aria-label="Tela inicial do banco">
       <p class="eyebrow">${ACCOUNT} · Agência 0001</p>
       <h1 class="title" tabindex="-1">Olá! Boas-vindas ao seu banco</h1>
       <section class="card" aria-labelledby="balance-title">
@@ -123,7 +123,7 @@
   }
 
   function choose() {
-    return `<form class="screen" id="choose-form" novalidate>
+    return `<form class="screen" id="choose-form" novalidate role="region" aria-label="Escolha do valor a pagar">
       ${steps(1)}
       <h1 class="title" tabindex="-1">Quanto você quer pagar?</h1>
       <img class="photo" src="https://images.pexels.com/photos/8837800/pexels-photo-8837800.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=960" alt="Pessoa usando um notebook ao lado de um caderno sobre a mesa" width="960" height="640" />
@@ -160,14 +160,14 @@
   function review() {
     const rest = round(INVOICE - state.amount);
     const notice = rest > 0
-      ? `<div class="card warning">
+      ? `<div class="card warning" role="alert">
           <span class="tag warning">Atenção</span>
           <p class="card-title">A fatura não será quitada</p>
           <p>${brl(rest)} vão para a próxima fatura, com juros e encargos. Se puder, escolha o pagamento total.</p>
         </div>`
-      : '<p>Este pagamento quita a fatura. Não fica nada em aberto.</p>';
+      : '<p role="status">Este pagamento quita a fatura. Não fica nada em aberto.</p>';
 
-    return `<div class="screen">
+    return `<div class="screen" role="region" aria-label="Revisão do pagamento">
       ${steps(2)}
       <h1 class="title" tabindex="-1">Confira antes de pagar</h1>
       <section class="card brand" aria-labelledby="review-title">
@@ -192,13 +192,13 @@
   function receipt() {
     const { amount, rest, when, id, label } = state.receipt;
     const notice = rest > 0
-      ? `<div class="card warning">
+      ? `<div class="card warning" role="alert">
           <span class="tag warning">Saldo em aberto</span>
           <p>Ainda ficam ${brl(rest)}, que vão para a próxima fatura com juros e encargos.</p>
         </div>`
       : '';
 
-    return `<div class="screen">
+    return `<div class="screen" role="region" aria-label="${rest > 0 ? 'Pagamento feito' : 'Fatura paga'}">
       ${steps(3)}
       <h1 class="title" tabindex="-1">${rest > 0 ? 'Pagamento feito' : 'Fatura paga'}</h1>
       <section class="card success" aria-labelledby="receipt-title">
@@ -241,7 +241,7 @@
         </div>`
       : '<div class="raw-promo"><strong>Tudo certo com seu cartão!</strong><span class="raw-fine">Aproveite seu novo limite.</span></div>';
 
-    return `<div class="raw">
+    return `<div class="raw" role="region" aria-label="Tela inicial">
       ${rawBanner()}
       <div class="raw-line"><span class="raw-fine">Saldo</span><strong>${brl(state.balance)}</strong></div>
       <div class="raw-tiles"><div>Pix</div><div>Recarga</div><div>Seguros</div><div>Shopping</div></div>
@@ -259,7 +259,7 @@
         <strong>${title}</strong>${body ? `<span>${body}</span>` : ''}
       </div>`).join('');
 
-    return `<div class="raw">
+    return `<div class="raw" role="region" aria-label="Escolha do valor">
       <h1>Sua fatura</h1>
       <p class="raw-amount">R$ 1.500,00</p>
       <p class="raw-fine">Vencimento: ${DUE}</p>
@@ -273,7 +273,7 @@
 
   function rawConfirm() {
     const chosen = { total: 'integral', minimum: 'mínimo', financing: 'financiamento' }[state.rawChoice];
-    return `<div class="raw">
+    return `<div class="raw" role="region" aria-label="Confirmação">
       <h1>Tudo pronto!</h1>
       <div class="raw-promo lavender"><strong>Só falta um toque</strong><span>Vamos resolver sua fatura e liberar novas possibilidades!</span></div>
       <p>Opção escolhida: ${chosen}</p>
@@ -284,7 +284,7 @@
   }
 
   function rawReceipt() {
-    return `<div class="raw">
+    return `<div class="raw" role="region" aria-label="Comprovante">
       <h1>Sucesso!</h1>
       <p class="raw-fine">Operação nº ${state.receipt.id} concluída.</p>
       <div class="raw-promo blue"><strong>Que tal um empréstimo?</strong><span>Crédito pré-aprovado de R$ 5.000,00.</span></div>
